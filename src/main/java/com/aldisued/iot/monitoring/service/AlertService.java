@@ -4,9 +4,12 @@ import com.aldisued.iot.monitoring.dto.AlertDto;
 import com.aldisued.iot.monitoring.entity.Alert;
 import com.aldisued.iot.monitoring.repository.AlertRepository;
 import com.aldisued.iot.monitoring.repository.SensorRepository;
-import java.util.UUID;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.Optional;
+import java.util.UUID;
 
 @Service
 public class AlertService {
@@ -27,8 +30,13 @@ public class AlertService {
     return null;
   }
 
-  public AlertDto findLastAlertBySensorId(UUID sensorId) {
-    // TODO: Task 5
-    return null;
+  @Transactional(readOnly = true)
+  public Optional<AlertDto> findLastAlertBySensorId(UUID sensorId) {
+    return alertRepository.findFirstBySensor_IdOrderByTimestampDesc(sensorId)
+        .map(alert -> new AlertDto(
+            alert.getSensor().getId(),
+            alert.getMessage(),
+            alert.getTimestamp()
+        ));
   }
 }
