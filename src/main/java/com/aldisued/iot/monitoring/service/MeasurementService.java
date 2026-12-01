@@ -4,6 +4,7 @@ import com.aldisued.iot.monitoring.entity.SensorReading;
 import com.aldisued.iot.monitoring.entity.SensorType;
 import com.aldisued.iot.monitoring.repository.SensorReadingRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -18,10 +19,10 @@ public class MeasurementService {
     this.sensorReadingRepository = sensorReadingRepository;
   }
 
+  @Transactional(readOnly = true)
   public List<Double> getMeasurementValuesBySensorType(SensorType sensorType, LocalDateTime from,
       LocalDateTime to) {
-    // TODO: Task 8
-    return List.of();
+    return sensorReadingRepository.findAllBySensor_TypeAndTimestampBetweenOrderByTimestamp(sensorType, from, to).stream().map(SensorReading::getValue).toList();
   }
 
   @Transactional(readOnly = true)

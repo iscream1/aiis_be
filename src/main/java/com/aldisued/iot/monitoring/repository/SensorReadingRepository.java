@@ -10,4 +10,6 @@ import java.util.List;
 public interface SensorReadingRepository extends JpaRepository<SensorReading, Long> {
 
     List<SensorReading> findAllBySensor_TypeAndTimestampBetween(SensorType type, LocalDateTime start, LocalDateTime end);
+
+    List<SensorReading> findAllBySensor_TypeAndTimestampBetweenOrderByTimestamp(SensorType sensorType, LocalDateTime from, LocalDateTime to);
 }
